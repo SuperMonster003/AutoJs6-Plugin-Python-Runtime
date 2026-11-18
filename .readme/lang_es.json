@@ -77,5 +77,55 @@
   "h3_links": "Enlaces",
   "text_link_autojs6_docs": "Documentación de AutoJs6",
   "text_link_chaquopy": "Chaquopy",
-  "text_link_cpython": "Python"
+  "text_link_cpython": "Python",
+  "instruction_p_what": "Python Runtime permite que AutoJs6 ejecute scripts Python: cuando ejecuta un archivo `.py` en AutoJs6, este plugin lo ejecuta con CPython {{ python_version_expected }} en su propio proceso. Los scripts pueden usar la biblioteca estándar de Python y, mediante el paquete `autojs6`, llamar a funciones de AutoJs6 como los toasts, el portapapeles, los diálogos, los archivos, las capturas de pantalla, la búsqueda de colores e imágenes, el OCR, los selectores de interfaz, los toques y los deslizamientos.",
+  "instruction_h3_start": "Primeros pasos",
+  "instruction_start_steps": [
+    "Active este plugin en el Centro de plugins de AutoJs6. En Android 17 y posteriores, al activarlo se pide permiso para acceder a dispositivos cercanos; concédalo, o este plugin seguirá desactivado.",
+    "Cree en AutoJs6 un archivo que termine en `.py` y escriba código Python en él; vea el ejemplo más abajo.",
+    "Ejecute el archivo como de costumbre; la salida de `print` aparece en directo en la consola de AutoJs6."
+  ],
+  "instruction_h3_features": "Funciones principales",
+  "instruction_features": [
+    "**CPython estándar**: CPython {{ python_version_expected }} con toda la biblioteca estándar; los scripts pueden conectarse a la red mediante la biblioteca estándar.",
+    "**Proceso independiente**: los scripts se ejecutan en el proceso de este plugin, así que los errores no afectan a AutoJs6.",
+    "**Funciones de AutoJs6**: el paquete `autojs6` ofrece toasts, portapapeles, diálogos, lectura y escritura de archivos, inicio de aplicaciones, capturas de pantalla, búsqueda de colores e imágenes, OCR, selectores de interfaz, toques, deslizamientos y más.",
+    "**Entrada interactiva**: cuando el script se ejecuta en primer plano, `input()` y `getpass.getpass()` muestran un cuadro de entrada para que escriba.",
+    "**Proyectos**: un proyecto Python puede importar sus propios módulos y paquetes de Python puro, sin instalación en línea."
+  ],
+  "instruction_h3_script": "Uso en scripts",
+  "instruction_p_script": "Importe el paquete `autojs6` para llamar a las funciones de AutoJs6:",
+  "instruction_p_script_errors": "Cuando una función no está disponible para esta ejecución (por ejemplo, el servicio de accesibilidad está desactivado), la llamada lanza `CapabilityUnavailableError`:",
+  "instruction_script_notes": [
+    "El paquete `autojs6` solo está disponible en scripts ejecutados por este plugin; cada ejecución puede llamar a funciones de AutoJs6 como máximo 1024 veces.",
+    "Los diálogos y `input()` solo funcionan en primer plano; los inicios en segundo plano, como las tareas programadas, no muestran ninguna interfaz.",
+    "Una ejecución dura como máximo 5 minutos de forma predeterminada. No se admite la instalación en línea con pip ni se garantiza que funcionen bibliotecas nativas de terceros; no hay scripts de interfaz (UI), depurador ni REPL."
+  ],
+  "instruction_h3_requirements": "Requisitos",
+  "instruction_requirements": [
+    "Android 7.0 o posterior y AutoJs6 6.8.0 o posterior.",
+    "Solo se admiten dispositivos de 64 bits (arm64-v8a y x86_64).",
+    "AutoJs6 y este plugin deben estar firmados con la misma firma.",
+    "Este plugin solicita el permiso de red para que los scripts se conecten mediante la biblioteca estándar; en Android 17 y posteriores también necesita permiso para acceder a dispositivos cercanos (red local)."
+  ],
+  "instruction_h3_faq": "Preguntas frecuentes",
+  "instruction_faq": [
+    {
+      "q": "La ejecución indica `PYTHON_RUNTIME_PLUGIN_DISABLED` o `PYTHON_RUNTIME_PROVIDER_UNTRUSTED`",
+      "a": "El primero significa que este plugin está desactivado en el Centro de plugins (también ocurre en Android 17 y posteriores si no se permite el acceso a dispositivos cercanos): actívelo de nuevo. El segundo significa que este plugin y AutoJs6 tienen firmas distintas: asegúrese de que ambos procedan de la misma fuente de publicación."
+    },
+    {
+      "q": "Una llamada lanza `CapabilityUnavailableError`",
+      "a": "La función no está disponible para esta ejecución. Los toques y los selectores de interfaz, por ejemplo, necesitan el servicio de accesibilidad de AutoJs6, y el OCR necesita un motor OCR disponible. Active el servicio o la función y vuelva a ejecutar."
+    },
+    {
+      "q": "Los diálogos o `input()` indican `INTERACTIVE_NOT_ALLOWED`",
+      "a": "El script se inició en segundo plano (por ejemplo, desde una tarea programada), y una ejecución en segundo plano no puede mostrar ninguna interfaz. Ejecute directamente en AutoJs6 los scripts que necesitan interacción."
+    },
+    {
+      "q": "La ejecución indica `PYTHON_RUNTIME_EXECUTION_TIMEOUT`",
+      "a": "La ejecución superó su límite de tiempo (5 minutos de forma predeterminada). Acorte cada ejecución, por ejemplo dividiendo una tarea grande en varias ejecuciones."
+    }
+  ],
+  "instruction_p_more": "Todas las funciones del paquete `autojs6` están en [Documentación de AutoJs6 > Python Runtime]({{ docs_autojs6_url }}/#/pythonRuntime); más información en la [página del proyecto]({{ repo_url }})."
 }
