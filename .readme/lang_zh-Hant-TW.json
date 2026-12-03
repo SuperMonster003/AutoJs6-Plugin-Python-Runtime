@@ -46,7 +46,7 @@
     "Selector snapshot 最多接受 {{ max_host_selector_snapshot_nodes }} 個節點、深度 {{ max_host_selector_depth }} 及 {{ max_host_selector_snapshot_value_bytes }} JSON; find 最多掃描 {{ max_host_selector_find_nodes }} 個節點, 節點文字上限為 {{ max_host_selector_node_text }}, 查詢文字上限為 {{ max_host_selector_query_text_bytes }}, set_text 上限為 {{ max_host_selector_set_text_bytes }}, 每次執行最多保留 {{ max_host_selector_retained_nodes }} 個節點參照. 掃描不完整時回傳 `SELECTOR_SCAN_LIMIT_EXCEEDED`, 參照過期時回傳 `STALE_NODE`.",
     "螢幕擷取每次執行最多保留 {{ max_host_screen_images }} 張, 單張編碼後最大 {{ max_host_screen_image_bytes }}, 以 {{ max_host_screen_chunk_bytes }} 原始區塊傳輸, 單邊最大 {{ max_host_screen_dimension }} 像素且總計最多 {{ max_host_screen_pixels }} 像素. Python 在回傳前核對長度、順序、EOF、SHA-256 與格式簽章; 無障礙/API 不可用拋出 `CapabilityUnavailableError`, 其他穩定錯誤包括 `SCREEN_CAPTURE_FAILED`、`RESULT_LIMIT_EXCEEDED` 與 `STALE_IMAGE`. 找色在一張最新擷取畫面內依列優先掃描, 支援有界可選區域及最大 {{ max_host_screen_color_threshold }} 的逐通道閾值, 只傳回座標或未命中且不傳輸影像位元組. 模板找圖每次執行最多保留 {{ max_host_image_templates }} 個 PNG/JPEG 模板, 最大 {{ max_host_image_template_bytes }}, 以 {{ max_host_image_template_chunk_bytes }} 原始區塊上傳; 單邊最大 {{ max_host_image_template_dimension }}, 面積最大 {{ max_host_image_template_pixels }}, 搜尋區域最大 {{ max_host_image_match_region_pixels }}, 比較次數最大 {{ max_host_image_match_comparisons }}; 僅全不透明像素參與比對, 其餘為通配, 依 row-major 確定性掃描, 終態釋放並清零緩衝區.",
     "`ocr.recognize` 重用最大 {{ max_host_image_template_bytes }}、{{ max_host_image_template_chunk_bytes }} 原始區塊、單邊 {{ max_host_image_template_dimension }} 像素及解碼後 {{ max_host_image_template_pixels }} 像素的 PNG/JPEG 模板信封. 已設定的 Host OCR 引擎在現有 {{ host_ocr_call_timeout }} 准入/呼叫預算內最多回傳 {{ max_host_ocr_lines }} 行, 每行 {{ max_host_ocr_line_bytes }} 嚴格 UTF-8, 合計 {{ max_host_ocr_total_bytes }}; 引擎不可用與執行失敗分別報告 `OCR_UNAVAILABLE` 與 `OCR_FAILED`, 上傳一律釋放並清零.",
-    "取消模式為程序重啟, 而非 CPython 級協作取消; 原生擴充套件或阻塞呼叫仍需後續 Android 驗證.",
+    "取消模式為程序重啟, 而非 CPython 級協作取消; 原生擴充套件或阻塞呼叫沒有經過 Android 驗證.",
     "外掛已授予 `INTERNET` 以支援腳本透過標準函式庫直接連線; 仍不支援線上 pip、自動下載程式碼或執行期安裝第三方套件."
   ],
   "h3_unsupported": "未宣告的能力",
@@ -58,7 +58,7 @@
     "目前樹已有 API 31 arm64-v8a 實機冒煙證據與 API 37 x86_64 16 KB page 模擬器冒煙證據; 兩者都不冒充完整裝置矩陣或發行資格."
   ],
   "h3_roadmap": "路線圖",
-  "p_roadmap": "M4 路徑 A 已完成; M4 路徑 B 與 Path C 評估均以 `NOT_ADMITTED` 關閉, 內嵌 runtime 保持 `stdlib-only`. Path C 的 Pillow/NumPy 可離線建置, 但完整 native 閉包未通過雙 ABI 16 KiB ELF 門禁, OpenCV 沒有 `cp313` Android wheel; 路徑 D 僅在有明確需求時啟動. M3 自動化已接通有界動作、selector/UI 樹、螢幕擷取、找色、PNG/JPEG 模板找圖與 Host OCR. 歷史證據工具不作自動發佈門禁.",
+  "p_roadmap": "M4 路徑 A 已完成; M4 路徑 B 與 Path C 評估均以 `NOT_ADMITTED` 關閉, 內嵌 runtime 保持 `stdlib-only`. Path C 的 Pillow/NumPy 可離線建置, 但完整 native 閉包未通過雙 ABI 16 KiB ELF 門禁, OpenCV 沒有 `cp313` Android wheel; 路徑 D 沒有啟動. M3 自動化已接通有界動作, selector/UI 樹, 螢幕擷取, 找色, PNG/JPEG 模板找圖與 Host OCR. 歷史證據工具不作自動發佈門禁.",
   "text_link_roadmap": "檢視 ROADMAP.md",
   "h3_release_history": "版本記錄",
   "h5_for_more_release_history": "更多版本",

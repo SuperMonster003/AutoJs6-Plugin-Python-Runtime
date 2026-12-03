@@ -46,7 +46,7 @@
     "Selector snapshot 最多接受 {{ max_host_selector_snapshot_nodes }} 个节点、深度 {{ max_host_selector_depth }} 及 {{ max_host_selector_snapshot_value_bytes }} JSON; find 最多扫描 {{ max_host_selector_find_nodes }} 个节点, 节点文本上限为 {{ max_host_selector_node_text }}, 查询文本上限为 {{ max_host_selector_query_text_bytes }}, set_text 上限为 {{ max_host_selector_set_text_bytes }}, 每次执行最多保留 {{ max_host_selector_retained_nodes }} 个节点引用. 扫描不完整时返回 `SELECTOR_SCAN_LIMIT_EXCEEDED`, 引用过期时返回 `STALE_NODE`.",
     "屏幕截图每次执行最多保留 {{ max_host_screen_images }} 张, 单张编码后最大 {{ max_host_screen_image_bytes }}, 以 {{ max_host_screen_chunk_bytes }} 原始块传输, 单边最大 {{ max_host_screen_dimension }} 像素且总计最多 {{ max_host_screen_pixels }} 像素. Python 在返回前核对长度、顺序、EOF、SHA-256 与格式签名; 无障碍/API 不可用抛 `CapabilityUnavailableError`, 其他稳定错误包括 `SCREEN_CAPTURE_FAILED`、`RESULT_LIMIT_EXCEEDED` 与 `STALE_IMAGE`. 找色在一张最新截图内按行优先扫描, 支持有界可选区域及最大 {{ max_host_screen_color_threshold }} 的逐通道阈值, 只返回坐标或未命中且不传输图像字节. 模板找图每次执行最多保留 {{ max_host_image_templates }} 个 PNG/JPEG 模板, 最大 {{ max_host_image_template_bytes }}, 以 {{ max_host_image_template_chunk_bytes }} 原始块上传; 单边最大 {{ max_host_image_template_dimension }}, 面积最大 {{ max_host_image_template_pixels }}, 搜索区域最大 {{ max_host_image_match_region_pixels }}, 比较次数最大 {{ max_host_image_match_comparisons }}; 仅全不透明像素参与匹配, 其余为通配, 按 row-major 确定性扫描, 终态释放并清零缓冲区.",
     "`ocr.recognize` 复用最大 {{ max_host_image_template_bytes }}、{{ max_host_image_template_chunk_bytes }} 原始块、单边 {{ max_host_image_template_dimension }} 像素及解码后 {{ max_host_image_template_pixels }} 像素的 PNG/JPEG 模板信封. 已配置的宿主 OCR 引擎在现有 {{ host_ocr_call_timeout }} 准入/调用预算内最多返回 {{ max_host_ocr_lines }} 行, 每行 {{ max_host_ocr_line_bytes }} 严格 UTF-8, 合计 {{ max_host_ocr_total_bytes }}; 引擎不可用和执行失败分别报告 `OCR_UNAVAILABLE` 与 `OCR_FAILED`, 上传始终释放并清零.",
-    "取消模式为进程重启, 不是 CPython 级协作取消; 原生扩展或阻塞调用仍需后续 Android 验证.",
+    "取消模式为进程重启, 不是 CPython 级协作取消; 原生扩展或阻塞调用没有经过 Android 验证.",
     "插件已授予 `INTERNET` 以支持脚本通过标准库直接联网; 仍不支持在线 pip、自动下载代码或运行时安装第三方包."
   ],
   "h3_unsupported": "未声明的能力",
@@ -58,7 +58,7 @@
     "当前树已有 API 31 arm64-v8a 真机冒烟证据与 API 37 x86_64 16 KB page 模拟器冒烟证据; 两者都不冒充完整设备矩阵或发布资质."
   ],
   "h3_roadmap": "路线图",
-  "p_roadmap": "M4 路径 A 已完成; M4 路径 B 与 Path C 评估均以 `NOT_ADMITTED` 关闭, 内置运行时保持 `stdlib-only`. Path C 的 Pillow/NumPy 可离线构建, 但完整 native 闭包未通过双 ABI 16 KiB ELF 门禁, OpenCV 无 `cp313` Android wheel; 路径 D 仅在明确需求时启动. M3 自动化已接通有界动作、selector/UI 树、截图、找色、PNG/JPEG 模板找图与宿主 OCR. 历史证据工具不作为自动发布门禁.",
+  "p_roadmap": "M4 路径 A 已完成; M4 路径 B 与 Path C 评估均以 `NOT_ADMITTED` 关闭, 内置运行时保持 `stdlib-only`. Path C 的 Pillow/NumPy 可离线构建, 但完整 native 闭包未通过双 ABI 16 KiB ELF 门禁, OpenCV 无 `cp313` Android wheel; 路径 D 没有启动. M3 自动化已接通有界动作, selector/UI 树, 截图, 找色, PNG/JPEG 模板找图与宿主 OCR. 历史证据工具不作为自动发布门禁.",
   "text_link_roadmap": "查看 ROADMAP.md",
   "h3_release_history": "版本历史",
   "h5_for_more_release_history": "更多版本",

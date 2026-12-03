@@ -140,7 +140,7 @@ Runtime Chaquopy предназначен только для доверенны
 - Snapshot selector допускает не более 128 узлов, глубину 32 и 48 KiB JSON; find сканирует не более 1024 узлов, текст узла ограничен 256 Unicode code points, текст запроса — 1024 UTF-8 bytes, set_text — 4 KiB, а одно выполнение сохраняет не более 128 ссылок на узлы. Неполное сканирование возвращает `SELECTOR_SCAN_LIMIT_EXCEEDED`, устаревшая ссылка — `STALE_NODE`.
 - Screen capture сохраняет не более 1 изображения на выполнение, ограничивает encoded data до 4 MiB, raw chunk до 32 KiB, каждую сторону до 8192 пикселей и общую площадь до 16777216 пикселей. Python проверяет длину, порядок, EOF, SHA-256 и сигнатуру формата перед возвратом; недоступность accessibility/API вызывает `CapabilityUnavailableError`, остальные стабильные ошибки включают `SCREEN_CAPTURE_FAILED`, `RESULT_LIMIT_EXCEEDED` и `STALE_IMAGE`. Color search сканирует новый снимок по строкам с необязательной ограниченной областью и порогом каждого канала до 255, возвращая только координату или отсутствие без передачи байтов изображения. Template search сохраняет не более 1 PNG/JPEG template, ограничивает его до 1 MiB, передаёт raw chunk по 24 KiB и ограничивает сторону до 2048, площадь до 1048576, search region до 4194304 и comparisons до 16777216; участвуют только полностью непрозрачные pixels, остальные служат wildcard, сканирование deterministic row-major, а buffers освобождаются и обнуляются при завершении.
 - `ocr.recognize` повторно использует PNG/JPEG envelope размером 1 MiB, raw chunks по 24 KiB, до 2048 pixels на сторону и 1048576 декодированных pixels. Настроенный Host OCR engine в существующем admission/call budget 60 s возвращает не более 256 строк, 4 KiB strict UTF-8 на строку и 48 KiB суммарно; недоступность и сбой обозначаются `OCR_UNAVAILABLE` и `OCR_FAILED`, а upload всегда освобождается и обнуляется.
-- Отмена перезапускает процесс; native extensions и блокирующие вызовы требуют Android-проверки.
+- Отмена перезапускает процесс; native extensions и блокирующие вызовы не проверялись на Android.
 - Разрешение `INTERNET` позволяет скриптам напрямую использовать сетевые клиенты стандартной библиотеки; online pip, автоматическая загрузка кода и установка сторонних пакетов во время выполнения по-прежнему не поддерживаются.
 
 ******
@@ -161,7 +161,7 @@ Runtime Chaquopy предназначен только для доверенны
 
 ******
 
-M4 Path A завершен; оценки M4 Paths B и C обе завершились решением `NOT_ADMITTED`, поэтому встроенный runtime остается `stdlib-only`. В Path C Pillow и NumPy собраны offline, но полные native-замыкания не прошли dual ABI ELF gate 16 KiB, а для OpenCV нет Android wheel `cp313`; Path D остается по запросу. Автоматизация M3 включает ограниченные actions, selector/UI tree, screen capture, color search, PNG/JPEG template matching и Host OCR. Исторические инструменты доказательств не являются автоматическими воротами выпуска.
+M4 Path A завершен; оценки M4 Paths B и C обе завершились решением `NOT_ADMITTED`, поэтому встроенный runtime остается `stdlib-only`. В Path C Pillow и NumPy собраны offline, но полные native-замыкания не прошли dual ABI ELF gate 16 KiB, а для OpenCV нет Android wheel `cp313`; Path D не начинался. Автоматизация M3 включает ограниченные actions, selector/UI tree, screen capture, color search, PNG/JPEG template matching и Host OCR. Исторические инструменты доказательств не являются автоматическими воротами выпуска.
 
 - [Открыть ROADMAP.md](https://github.com/SuperMonster003/AutoJs6-Plugin-Python-Runtime/blob/master/ROADMAP.md)
 

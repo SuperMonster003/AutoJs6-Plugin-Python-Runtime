@@ -140,7 +140,7 @@ runtime/security/release owner: SuperMonster003
 - يقبل snapshot الخاص بـ selector حتى 128 عقدة وعمقا 32 و48 KiB من JSON؛ ويفحص find حتى 1024 عقدة، ويحد نص العقدة عند 256 Unicode code points ونص الاستعلام عند 1024 UTF-8 bytes وset_text عند 4 KiB، ويحتفظ كل تنفيذ بما يصل إلى 128 مرجعا للعقد. يعيد الفحص غير المكتمل `SELECTOR_SCAN_LIMIT_EXCEEDED` والمرجع القديم `STALE_NODE`.
 - تحتفظ screen capture بما يصل إلى 1 صورة لكل تنفيذ، وتحد البيانات المشفرة عند 4 MiB والكتلة الخام عند 32 KiB وكل بُعد عند 8192 بكسل والمساحة الكلية عند 16777216 بكسل. يتحقق Python من الطول والترتيب وEOF وSHA-256 وتوقيع التنسيق قبل الإرجاع؛ يؤدي عدم توفر accessibility/API إلى `CapabilityUnavailableError`، وتشمل الأخطاء الثابتة `SCREEN_CAPTURE_FAILED` و`RESULT_LIMIT_EXCEEDED` و`STALE_IMAGE`. يبحث color search في لقطة جديدة بترتيب الصفوف مع منطقة محدودة اختيارية وحد لكل قناة حتى 255، ولا يعيد إلا إحداثيا أو عدم تطابق من دون نقل بايتات الصورة. يحتفظ template search بما يصل إلى 1 قالب PNG/JPEG، ويحده عند 1 MiB وينقل raw chunks بحجم 24 KiB، مع حد البعد 2048 والمساحة 1048576 ومنطقة البحث 4194304 والمقارنات 16777216؛ تشارك pixels المعتمة بالكامل فقط والبقية wildcards، ويكون المسح deterministic row-major، وتُحرر buffers وتُصفّر عند النهاية.
 - يعيد `ocr.recognize` استخدام غلاف PNG/JPEG بحجم 1 MiB وraw chunks بحجم 24 KiB وحد 2048 pixels لكل ضلع و1048576 pixels بعد decode. يعيد Host OCR engine المضبوط بحد أقصى 256 سطرا و4 KiB من strict UTF-8 لكل سطر و48 KiB إجمالا ضمن admission/call budget الحالي 60 s؛ يبلغ عدم التوفر والفشل بـ `OCR_UNAVAILABLE` و`OCR_FAILED`، ويُحرر upload ويُصفّر دائما.
-- يعيد الإلغاء تشغيل العملية؛ تتطلب native extensions والاستدعاءات الحاجبة تحقق Android لاحقا.
+- يعيد الإلغاء تشغيل العملية; لم يتم التحقق من native extensions والاستدعاءات الحاجبة على Android.
 - يسمح إذن `INTERNET` للنصوص باستخدام عملاء الشبكة في المكتبة القياسية مباشرة؛ ولا يزال pip عبر الإنترنت والتنزيل التلقائي للكود وتثبيت حزم الجهات الخارجية وقت التشغيل غير مدعوم.
 
 ******
@@ -161,7 +161,7 @@ runtime/security/release owner: SuperMonster003
 
 ******
 
-اكتمل M4 Path A؛ وانتهى تقييما M4 Paths B وC بقرار `NOT_ADMITTED`، لذلك يبقى runtime المضمّن `stdlib-only`. نجح Path C في بناء Pillow وNumPy دون اتصال، لكن إغلاقاتهما native الكاملة فشلت في بوابة ELF ثنائية ABI بحجم 16 KiB، ولا يملك OpenCV wheel Android من نوع `cp313`؛ ويبقى Path D حسب الطلب. تشمل automation في M3 الإجراءات المحدودة وselector/UI tree وscreen capture والبحث اللوني وقوالب PNG/JPEG وHost OCR. لا تُعد أدوات الأدلة التاريخية بوابات إصدار تلقائية.
+اكتمل M4 Path A; وانتهى تقييما M4 Paths B وC بقرار `NOT_ADMITTED`, لذلك يبقى runtime المضمّن `stdlib-only`. نجح Path C في بناء Pillow وNumPy دون اتصال, لكن إغلاقاتهما native الكاملة فشلت في بوابة ELF ثنائية ABI بحجم 16 KiB, ولا يملك OpenCV wheel Android من نوع `cp313`; ولم يبدأ Path D. تشمل automation في M3 الإجراءات المحدودة وselector/UI tree وscreen capture والبحث اللوني وقوالب PNG/JPEG وHost OCR. لا تُعد أدوات الأدلة التاريخية بوابات إصدار تلقائية.
 
 - [عرض ROADMAP.md](https://github.com/SuperMonster003/AutoJs6-Plugin-Python-Runtime/blob/master/ROADMAP.md)
 

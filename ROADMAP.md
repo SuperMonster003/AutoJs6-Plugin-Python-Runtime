@@ -1,5 +1,7 @@
 # Python Runtime 插件 Roadmap
 
+> 本项目已于 2026-12 停止维护, 以下未勾选的条目没有实施.
+
 > 初衷: 让 AutoJs6 用户 "装上插件就能流畅运行 Python 脚本", 并逐步获得与 JS 脚本对等的
 > AutoJs6 自动化 API 能力。本 Roadmap 以用户可感知的能力为主线, 逐项可勾选、可落地。
 >

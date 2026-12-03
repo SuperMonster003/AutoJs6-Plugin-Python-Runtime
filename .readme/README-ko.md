@@ -140,7 +140,7 @@ Chaquopy runtime은 신뢰하는 로컬 스크립트 전용이며 hostile-code s
 - Selector snapshot은 최대 128개 node, 깊이 32, JSON 48 KiB를 허용합니다. find는 최대 1024개 node를 검색하고 node text는 256 Unicode code points, query text는 1024 UTF-8 bytes, set_text는 4 KiB, 실행별 보존 node reference는 128개로 제한됩니다. 불완전한 검색은 `SELECTOR_SCAN_LIMIT_EXCEEDED`, 오래된 reference는 `STALE_NODE`를 반환합니다.
 - Screen capture는 실행당 최대 1개 이미지를 보존하고 encoded data를 4 MiB, raw chunk를 32 KiB, 각 변을 8192 pixel, 총 면적을 16777216 pixel로 제한합니다. Python은 반환 전에 length, order, EOF, SHA-256 및 format signature를 검증합니다. accessibility/API를 사용할 수 없으면 `CapabilityUnavailableError`, 기타 안정 오류는 `SCREEN_CAPTURE_FAILED`, `RESULT_LIMIT_EXCEEDED`, `STALE_IMAGE`입니다. Color search는 새 screenshot을 row-major 순서로 스캔하고 선택적 제한 region과 채널별 최대 255 threshold를 사용하며 image byte를 전송하지 않고 좌표 또는 미검출만 반환합니다. Template search는 실행당 최대 1개의 PNG/JPEG template을 보존하고 1 MiB, raw chunk 24 KiB, 각 변 2048, 면적 1048576, search region 4194304, comparison 16777216로 제한합니다. 완전 불투명 pixel만 참여하고 나머지는 wildcard이며 deterministic row-major로 스캔하고 terminal에서 buffer를 release하고 0으로 지웁니다.
 - `ocr.recognize`는 1 MiB, raw chunk 24 KiB, 한 변 2048 pixel, decode 후 1048576 pixel의 PNG/JPEG template envelope를 재사용합니다. 설정된 Host OCR engine은 기존 60 s admission/call budget 안에서 최대 256줄, 줄당 4 KiB strict UTF-8, 합계 48 KiB를 반환합니다. 사용 불가와 실패는 `OCR_UNAVAILABLE` 및 `OCR_FAILED`로 보고하고 upload는 항상 release하고 0으로 지웁니다.
-- 취소는 프로세스 재시작 방식입니다. native extension과 blocking 호출은 Android 검증이 필요합니다.
+- 취소는 프로세스 재시작 방식입니다. native extension과 blocking 호출은 Android에서 검증되지 않았습니다.
 - `INTERNET` 권한으로 스크립트가 표준 라이브러리 네트워크 기능을 직접 사용할 수 있지만, online pip, 자동 코드 다운로드, 런타임 타사 패키지 설치는 계속 지원하지 않습니다.
 
 ******
@@ -161,7 +161,7 @@ Chaquopy runtime은 신뢰하는 로컬 스크립트 전용이며 hostile-code s
 
 ******
 
-M4 Path A가 완료되었습니다. M4 Paths B/C 평가는 모두 `NOT_ADMITTED`로 결론되어 내장 runtime은 `stdlib-only`를 유지합니다. Path C에서 Pillow/NumPy offline build는 성공했지만 전체 native closure가 dual ABI 16 KiB ELF gate를 통과하지 못했고 OpenCV에는 `cp313` Android wheel이 없습니다. Path D는 명확한 수요가 있을 때 진행합니다. M3 automation은 제한된 action, selector/UI tree, screen capture, color search, PNG/JPEG template matching 및 Host OCR을 포함합니다. 과거 evidence tool은 자동 release gate로 사용하지 않습니다.
+M4 Path A가 완료되었습니다. M4 Paths B/C 평가는 모두 `NOT_ADMITTED`로 결론되어 내장 runtime은 `stdlib-only`를 유지합니다. Path C에서 Pillow/NumPy offline build는 성공했지만 전체 native closure가 dual ABI 16 KiB ELF gate를 통과하지 못했고 OpenCV에는 `cp313` Android wheel이 없습니다. Path D는 진행하지 않았습니다. M3 automation은 제한된 action, selector/UI tree, screen capture, color search, PNG/JPEG template matching 및 Host OCR을 포함합니다. 과거 evidence tool은 자동 release gate로 사용하지 않습니다.
 
 - [ROADMAP.md 보기](https://github.com/SuperMonster003/AutoJs6-Plugin-Python-Runtime/blob/master/ROADMAP.md)
 

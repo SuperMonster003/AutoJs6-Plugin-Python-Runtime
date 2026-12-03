@@ -140,7 +140,7 @@ The Chaquopy runtime is for trusted local scripts, not a hostile-code sandbox. T
 - Selector snapshots accept at most 128 nodes, depth 32, and 48 KiB of JSON; find scans at most 1024 nodes, node text is capped at 256 Unicode code points, query text at 1024 UTF-8 bytes, set text at 4 KiB, and each execution retains at most 128 node references. Incomplete scans return `SELECTOR_SCAN_LIMIT_EXCEEDED` and stale references return `STALE_NODE`.
 - Screen capture retains at most 1 image per execution, caps encoded data at 4 MiB, transfers raw chunks of 32 KiB, and limits each dimension to 8192 pixels and total area to 16777216 pixels. Python verifies length, order, EOF, SHA-256, and the format signature before returning; unavailable accessibility/API raises `CapabilityUnavailableError`, while stable failures include `SCREEN_CAPTURE_FAILED`, `RESULT_LIMIT_EXCEEDED`, and `STALE_IMAGE`. Color search scans one fresh screenshot in row-major order with an optional bounded region and per-channel threshold up to 255, returning only a coordinate or miss without transferring image bytes. Template search retains at most 1 PNG/JPEG template, caps it at 1 MiB, transfers 24 KiB raw chunks, and limits dimensions to 2048, area to 1048576, search region to 4194304, and comparisons to 16777216; exact-alpha pixels participate, other pixels are wildcards, matching is deterministic row-major, and buffers are released and zeroed at terminal.
 - `ocr.recognize` reuses the PNG/JPEG template envelope of 1 MiB, 24 KiB raw chunks, 2048 pixels per side, and 1048576 decoded pixels. The configured Host OCR engine returns at most 256 lines, 4 KiB strict UTF-8 per line, and 48 KiB total under the existing 60 s admission/call budget; unavailable and failed engines report `OCR_UNAVAILABLE` and `OCR_FAILED`, and uploads are always released and zeroed.
-- Cancellation uses process restart rather than CPython-level cooperation; native extensions and blocking calls still require later Android validation.
+- Cancellation uses process restart rather than CPython-level cooperation; native extensions and blocking calls have not been validated on Android.
 - The plugin grants `INTERNET` for script-initiated standard-library networking; online pip, automatic code downloads, and runtime third-party package installation remain unsupported.
 
 ******
@@ -161,7 +161,7 @@ The Chaquopy runtime is for trusted local scripts, not a hostile-code sandbox. T
 
 ******
 
-M4 Path A is complete; M4 Paths B and C both concluded `NOT_ADMITTED`, so the embedded runtime remains `stdlib-only`. Path C built Pillow and NumPy offline, but their complete native closures failed the dual-ABI 16 KiB ELF gate, and OpenCV had no `cp313` Android wheel; Path D remains demand-driven. M3 automation includes bounded actions, selector/UI-tree operations, screen capture, color search, PNG/JPEG template matching, and Host OCR. Historical evidence tools are not automatic release gates.
+M4 Path A is complete; M4 Paths B and C both concluded `NOT_ADMITTED`, so the embedded runtime remains `stdlib-only`. Path C built Pillow and NumPy offline, but their complete native closures failed the dual-ABI 16 KiB ELF gate, and OpenCV had no `cp313` Android wheel; Path D was not started. M3 automation includes bounded actions, selector/UI-tree operations, screen capture, color search, PNG/JPEG template matching, and Host OCR. Historical evidence tools are not automatic release gates.
 
 - [View ROADMAP.md](https://github.com/SuperMonster003/AutoJs6-Plugin-Python-Runtime/blob/master/ROADMAP.md)
 

@@ -140,7 +140,7 @@ Chaquopy 运行时只面向可信本地脚本, 不是 hostile-code sandbox. Expo
 - Selector snapshot 最多接受 128 个节点、深度 32 及 48 KiB JSON; find 最多扫描 1024 个节点, 节点文本上限为 256 Unicode code points, 查询文本上限为 1024 UTF-8 bytes, set_text 上限为 4 KiB, 每次执行最多保留 128 个节点引用. 扫描不完整时返回 `SELECTOR_SCAN_LIMIT_EXCEEDED`, 引用过期时返回 `STALE_NODE`.
 - 屏幕截图每次执行最多保留 1 张, 单张编码后最大 4 MiB, 以 32 KiB 原始块传输, 单边最大 8192 像素且总计最多 16777216 像素. Python 在返回前核对长度、顺序、EOF、SHA-256 与格式签名; 无障碍/API 不可用抛 `CapabilityUnavailableError`, 其他稳定错误包括 `SCREEN_CAPTURE_FAILED`、`RESULT_LIMIT_EXCEEDED` 与 `STALE_IMAGE`. 找色在一张最新截图内按行优先扫描, 支持有界可选区域及最大 255 的逐通道阈值, 只返回坐标或未命中且不传输图像字节. 模板找图每次执行最多保留 1 个 PNG/JPEG 模板, 最大 1 MiB, 以 24 KiB 原始块上传; 单边最大 2048, 面积最大 1048576, 搜索区域最大 4194304, 比较次数最大 16777216; 仅全不透明像素参与匹配, 其余为通配, 按 row-major 确定性扫描, 终态释放并清零缓冲区.
 - `ocr.recognize` 复用最大 1 MiB、24 KiB 原始块、单边 2048 像素及解码后 1048576 像素的 PNG/JPEG 模板信封. 已配置的宿主 OCR 引擎在现有 60 s 准入/调用预算内最多返回 256 行, 每行 4 KiB 严格 UTF-8, 合计 48 KiB; 引擎不可用和执行失败分别报告 `OCR_UNAVAILABLE` 与 `OCR_FAILED`, 上传始终释放并清零.
-- 取消模式为进程重启, 不是 CPython 级协作取消; 原生扩展或阻塞调用仍需后续 Android 验证.
+- 取消模式为进程重启, 不是 CPython 级协作取消; 原生扩展或阻塞调用没有经过 Android 验证.
 - 插件已授予 `INTERNET` 以支持脚本通过标准库直接联网; 仍不支持在线 pip、自动下载代码或运行时安装第三方包.
 
 ******
@@ -161,7 +161,7 @@ Chaquopy 运行时只面向可信本地脚本, 不是 hostile-code sandbox. Expo
 
 ******
 
-M4 路径 A 已完成; M4 路径 B 与 Path C 评估均以 `NOT_ADMITTED` 关闭, 内置运行时保持 `stdlib-only`. Path C 的 Pillow/NumPy 可离线构建, 但完整 native 闭包未通过双 ABI 16 KiB ELF 门禁, OpenCV 无 `cp313` Android wheel; 路径 D 仅在明确需求时启动. M3 自动化已接通有界动作、selector/UI 树、截图、找色、PNG/JPEG 模板找图与宿主 OCR. 历史证据工具不作为自动发布门禁.
+M4 路径 A 已完成; M4 路径 B 与 Path C 评估均以 `NOT_ADMITTED` 关闭, 内置运行时保持 `stdlib-only`. Path C 的 Pillow/NumPy 可离线构建, 但完整 native 闭包未通过双 ABI 16 KiB ELF 门禁, OpenCV 无 `cp313` Android wheel; 路径 D 没有启动. M3 自动化已接通有界动作, selector/UI 树, 截图, 找色, PNG/JPEG 模板找图与宿主 OCR. 历史证据工具不作为自动发布门禁.
 
 - [查看 ROADMAP.md](https://github.com/SuperMonster003/AutoJs6-Plugin-Python-Runtime/blob/master/ROADMAP.md)
 

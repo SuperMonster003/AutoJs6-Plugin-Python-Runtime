@@ -140,7 +140,7 @@ Chaquopy runtime は信頼するローカルスクリプト向けで, hostile-co
 - Selector snapshot は最大 128 node、深さ 32、JSON 48 KiB までです. find は最大 1024 node を走査し、node text は 256 Unicode code points、query text は 1024 UTF-8 bytes、set_text は 4 KiB、各実行の保持 node reference は 128 に制限されます. 不完全な走査は `SELECTOR_SCAN_LIMIT_EXCEEDED`、期限切れ reference は `STALE_NODE` を返します.
 - Screen capture は各実行で最大 1 枚を保持し、encoded data は 4 MiB、raw chunk は 32 KiB、各辺は 8192 pixel、総面積は 16777216 pixel に制限します. Python は返却前に length、order、EOF、SHA-256、format signature を検証します. accessibility/API が利用できない場合は `CapabilityUnavailableError`、その他の安定した error は `SCREEN_CAPTURE_FAILED`、`RESULT_LIMIT_EXCEEDED`、`STALE_IMAGE` です. Color search は新しい screenshot を row-major 順で走査し、任意の有界 region と channel ごとに最大 255 の threshold を使い、image byte を転送せず座標または未検出だけを返します. Template search は各実行で最大 1 個の PNG/JPEG template を保持し、1 MiB、raw chunk 24 KiB、各辺 2048、面積 1048576、search region 4194304、comparison 16777216 に制限します. 完全に opaque な pixel だけが参加し、他は wildcard、走査は deterministic row-major で、buffer は terminal 時に release と zero 化されます.
 - `ocr.recognize` は 1 MiB、raw chunk 24 KiB、一辺 2048 pixel、decode 後 1048576 pixel の PNG/JPEG template envelope を再利用します. 設定済み Host OCR engine は既存の 60 s admission/call budget 内で最大 256 行、1 行 4 KiB の strict UTF-8、合計 48 KiB を返します. 利用不可と失敗は `OCR_UNAVAILABLE` と `OCR_FAILED` で報告し、upload は常に release/zeroize されます.
-- キャンセルはプロセス再起動方式です. native extension とブロッキング呼び出しは Android 検証が必要です.
+- キャンセルはプロセス再起動方式です. native extension とブロッキング呼び出しは Android で検証されていません.
 - `INTERNET` 権限によりスクリプトは標準ライブラリのネットワーク機能を直接利用できますが、online pip、自動コードダウンロード、実行時の第三者パッケージ導入は引き続き非対応です.
 
 ******
@@ -161,7 +161,7 @@ Chaquopy runtime は信頼するローカルスクリプト向けで, hostile-co
 
 ******
 
-M4 Path A は完了しました. M4 Paths B/C の評価はいずれも `NOT_ADMITTED` で、組み込み runtime は `stdlib-only` を維持します. Path C では Pillow/NumPy を offline build できましたが、完全な native closure は dual ABI 16 KiB ELF gate に失敗し、OpenCV には `cp313` Android wheel がありません. Path D は明確な需要時に進めます. M3 automation は有界 action、selector/UI tree、screen capture、color search、PNG/JPEG template matching、Host OCR を提供します. 歴史的 evidence tool は自動 release gate にはしません.
+M4 Path A は完了しました. M4 Paths B/C の評価はいずれも `NOT_ADMITTED` で, 組み込み runtime は `stdlib-only` を維持します. Path C では Pillow/NumPy を offline build できましたが, 完全な native closure は dual ABI 16 KiB ELF gate に失敗し, OpenCV には `cp313` Android wheel がありません. Path D は着手していません. M3 automation は有界 action, selector/UI tree, screen capture, color search, PNG/JPEG template matching, Host OCR を提供します. 歴史的 evidence tool は自動 release gate にはしません.
 
 - [ROADMAP.md を表示](https://github.com/SuperMonster003/AutoJs6-Plugin-Python-Runtime/blob/master/ROADMAP.md)
 
