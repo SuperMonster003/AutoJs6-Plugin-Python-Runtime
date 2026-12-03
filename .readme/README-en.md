@@ -171,6 +171,13 @@ M4 Path A is complete; M4 Paths B and C both concluded `NOT_ADMITTED`, so the em
 
 ******
 
+# v0.5.6
+
+###### 2026/12/03
+
+* `Improvement` Added instructions shown in Plugin Center in five parts: getting started, main features, using it in scripts, requirements and FAQ
+* `Improvement` Updated the links to autojs6.com to their GitHub addresses (the domain expires in March 2027)
+
 # v0.5.5
 
 ###### 2026/10/05
@@ -186,12 +193,6 @@ M4 Path A is complete; M4 Paths B and C both concluded `NOT_ADMITTED`, so the em
 * `Fix` SDK XML v4 parsing warnings with AGP 9.1 and APK native alignment checks incorrectly triggered by JVM unit-test assembly tasks, using shared build plugins 1.8.3
 * `Improvement` Android 17 local network authorization moves to plugin-center enablement and plugin settings, with no launcher permission page; missing permission keeps the plugin disabled and automatic startup silent
 * `Improvement` Target Android 17 (SDK 37) with separate local network permission controls and recovery guidance
-
-# v0.5.3
-
-###### 2026/09/15
-
-* `Improvement` Raise compileSdk to 37 (Android 17); targetSdk stays at 36 until the behavior that depends on the target is verified
 
 ##### For more releases
 
