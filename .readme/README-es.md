@@ -173,7 +173,7 @@ La ruta A de M4 está terminada; las evaluaciones M4 Paths B y C concluyeron `NO
 
 # v0.5.6
 
-###### 2026/12/03
+###### 2026/12/04
 
 * `Mejora` Se añadieron instrucciones al Centro de plugins en cinco partes: primeros pasos, funciones principales, uso en scripts, requisitos y preguntas frecuentes
 * `Mejora` Se reemplazaron los enlaces a autojs6.com por sus direcciones en GitHub (el dominio caduca en marzo de 2027)
