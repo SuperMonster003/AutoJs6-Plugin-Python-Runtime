@@ -68,4 +68,4 @@ except CapabilityUnavailableError as error:
 
 本次运行超过了时限 (默认 5 分钟). 请缩短单次运行的耗时, 例如把大任务分成多次运行.
 
-`autojs6` 包的全部函数见 [AutoJs6 文档 > Python 运行时 (Python Runtime)](https://docs.autojs6.com/#/pythonRuntime), 其他信息见 [项目主页](https://github.com/SuperMonster003/AutoJs6-Plugin-Python-Runtime).
+`autojs6` 包的全部函数见 [AutoJs6 文档 > Python 运行时 (Python Runtime)](https://supermonster003.github.io/AutoJs6-Documentation/#/pythonRuntime), 其他信息见 [项目主页](https://github.com/SuperMonster003/AutoJs6-Plugin-Python-Runtime).

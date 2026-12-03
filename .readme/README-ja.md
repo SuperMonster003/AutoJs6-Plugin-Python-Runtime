@@ -266,7 +266,7 @@ app/src/main/res/values-*/strings.xml
 
 ******
 
-- AutoJs6 ドキュメント: https://docs.autojs6.com
+- AutoJs6 ドキュメント: https://supermonster003.github.io/AutoJs6-Documentation
 - Chaquopy: https://chaquo.com/chaquopy/
 - Python: https://www.python.org/
 

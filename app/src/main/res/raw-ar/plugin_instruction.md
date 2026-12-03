@@ -68,4 +68,4 @@ except CapabilityUnavailableError as error:
 
 تجاوز التشغيل حده الزمني (5 دقائق افتراضيا). قصّر مدة كل تشغيل, مثلا بتقسيم المهمة الكبيرة على عدة مرات تشغيل.
 
-جميع دوال الحزمة `autojs6` في [وثائق AutoJs6 > Python Runtime](https://docs.autojs6.com/#/pythonRuntime), ومعلومات أخرى في [صفحة المشروع](https://github.com/SuperMonster003/AutoJs6-Plugin-Python-Runtime).
+جميع دوال الحزمة `autojs6` في [وثائق AutoJs6 > Python Runtime](https://supermonster003.github.io/AutoJs6-Documentation/#/pythonRuntime), ومعلومات أخرى في [صفحة المشروع](https://github.com/SuperMonster003/AutoJs6-Plugin-Python-Runtime).

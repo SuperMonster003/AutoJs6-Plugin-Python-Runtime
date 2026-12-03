@@ -68,4 +68,4 @@ except CapabilityUnavailableError as error:
 
 Запуск превысил ограничение по времени (по умолчанию 5 минут). Сократите длительность каждого запуска, например разделив большую задачу на несколько запусков.
 
-Все функции пакета `autojs6` описаны в [документации AutoJs6 > Python Runtime](https://docs.autojs6.com/#/pythonRuntime), другие сведения есть на [странице проекта](https://github.com/SuperMonster003/AutoJs6-Plugin-Python-Runtime).
+Все функции пакета `autojs6` описаны в [документации AutoJs6 > Python Runtime](https://supermonster003.github.io/AutoJs6-Documentation/#/pythonRuntime), другие сведения есть на [странице проекта](https://github.com/SuperMonster003/AutoJs6-Plugin-Python-Runtime).

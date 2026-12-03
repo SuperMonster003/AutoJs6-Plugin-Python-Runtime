@@ -68,4 +68,4 @@ El script se inició en segundo plano (por ejemplo, desde una tarea programada),
 
 La ejecución superó su límite de tiempo (5 minutos de forma predeterminada). Acorte cada ejecución, por ejemplo dividiendo una tarea grande en varias ejecuciones.
 
-Todas las funciones del paquete `autojs6` están en [Documentación de AutoJs6 > Python Runtime](https://docs.autojs6.com/#/pythonRuntime); más información en la [página del proyecto](https://github.com/SuperMonster003/AutoJs6-Plugin-Python-Runtime).
+Todas las funciones del paquete `autojs6` están en [Documentación de AutoJs6 > Python Runtime](https://supermonster003.github.io/AutoJs6-Documentation/#/pythonRuntime); más información en la [página del proyecto](https://github.com/SuperMonster003/AutoJs6-Plugin-Python-Runtime).

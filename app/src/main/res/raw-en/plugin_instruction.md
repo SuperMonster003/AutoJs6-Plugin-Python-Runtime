@@ -68,4 +68,4 @@ The script was started in the background (for example, by a scheduled task), and
 
 The run went over its time limit (5 minutes by default). Shorten each run, for example by splitting a large task into several runs.
 
-See [AutoJs6 documentation > Python Runtime](https://docs.autojs6.com/#/pythonRuntime) for every function of the `autojs6` package, and the [project homepage](https://github.com/SuperMonster003/AutoJs6-Plugin-Python-Runtime) for more information.
+See [AutoJs6 documentation > Python Runtime](https://supermonster003.github.io/AutoJs6-Documentation/#/pythonRuntime) for every function of the `autojs6` package, and the [project homepage](https://github.com/SuperMonster003/AutoJs6-Plugin-Python-Runtime) for more information.

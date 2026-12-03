@@ -30,7 +30,7 @@ host_launched = app.launch("org.autojs.autojs6")
 # These APIs intentionally perform visible external actions, so opt in by
 # uncommenting a line and choosing a target appropriate for the device:
 # app.launch_app("Browser")
-# app.open_url("https://docs.autojs6.com")
+# app.open_url("https://supermonster003.github.io/AutoJs6-Documentation")
 
 result.set(
     {

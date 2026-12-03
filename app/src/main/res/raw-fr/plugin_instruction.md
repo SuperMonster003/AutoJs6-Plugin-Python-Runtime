@@ -68,4 +68,4 @@ Le script a été lancé en arrière-plan (par exemple par une tâche planifiée
 
 L'exécution a dépassé son délai (5 minutes par défaut). Raccourcissez chaque exécution, par exemple en divisant une grosse tâche en plusieurs exécutions.
 
-Toutes les fonctions du package `autojs6` sont décrites dans [Documentation d'AutoJs6 > Python Runtime](https://docs.autojs6.com/#/pythonRuntime); pour plus d'informations, voir la [page du projet](https://github.com/SuperMonster003/AutoJs6-Plugin-Python-Runtime).
+Toutes les fonctions du package `autojs6` sont décrites dans [Documentation d'AutoJs6 > Python Runtime](https://supermonster003.github.io/AutoJs6-Documentation/#/pythonRuntime); pour plus d'informations, voir la [page du projet](https://github.com/SuperMonster003/AutoJs6-Plugin-Python-Runtime).

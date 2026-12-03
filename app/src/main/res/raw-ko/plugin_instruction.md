@@ -68,4 +68,4 @@ except CapabilityUnavailableError as error:
 
 실행이 제한 시간 (기본 5분) 을 넘었습니다. 큰 작업을 여러 번의 실행으로 나누는 등 한 번의 실행 시간을 줄이세요.
 
-`autojs6` 패키지의 모든 함수는 [AutoJs6 문서 > Python Runtime](https://docs.autojs6.com/#/pythonRuntime)에서, 그 밖의 정보는 [프로젝트 페이지](https://github.com/SuperMonster003/AutoJs6-Plugin-Python-Runtime)에서 확인하세요.
+`autojs6` 패키지의 모든 함수는 [AutoJs6 문서 > Python Runtime](https://supermonster003.github.io/AutoJs6-Documentation/#/pythonRuntime)에서, 그 밖의 정보는 [프로젝트 페이지](https://github.com/SuperMonster003/AutoJs6-Plugin-Python-Runtime)에서 확인하세요.
